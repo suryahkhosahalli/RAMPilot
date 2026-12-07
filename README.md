@@ -70,19 +70,33 @@ Then visit `http://127.0.0.1:5000` in any web browser.
 
 ```text
 RAMPilot/
-  run_desktop.py          Desktop app entry point (pywebview + WebView2)
-  dist/RAMPilot/          Standalone native Windows desktop application
-    RAMPilot.exe          Direct Windows desktop executable
-  Launch_RAMPilot_App.bat One-click desktop launcher
-  Launch_Silent.vbs       Silent launcher (no CMD window)
-  Create_Desktop_Shortcut.bat Adds desktop icon to your Windows desktop
-  app_icon.ico            Custom application icon
-  app.py                  Flask routes, simulation, scheduler, bounded jobs
-  templates/index.html    Dashboard structure and controls
-  static/style.css        Layout and styling
-  static/app.js           Fetch calls, interactions, rendering, polling
-  requirements.txt        Dependencies (Flask, psutil, pywebview)
-  RUN_WINDOWS.bat         Windows desktop launcher
-  START_HERE.txt          Setup and presentation guide for Viva/Sir
-  CODE_AND_VIVA_GUIDE.md  Explanation script and likely viva questions
+  app.py                         Flask backend and application entry point
+  run_desktop.py                 Windows desktop launcher
+  requirements.txt               Python dependencies
+  templates/
+    index.html                   Dashboard HTML
+  static/
+    app.js                       Frontend behaviour and API calls
+    style.css                    Dashboard styling
+    favicon.ico                  Browser icon
+  assets/
+    app_icon.png                 Project icon source
+  report_assets/
+    fig1_architecture.png        Report architecture figure
+    fig2_utilization.png         Report utilization figure
+    fig3_search_steps.png        Report search-steps figure
+  docs/
+    CODE_AND_VIVA_GUIDE.md       Code explanation and viva preparation
+    PROJECT_SUMMARY.txt          Project overview
+    START_HERE.txt               Setup and demonstration guide
+    RAMPilot_Final_Project_Report.pdf
+  Launch_RAMPilot_App.bat        Desktop launcher
+  Launch_Silent.vbs              Silent desktop launcher
+  Create_Desktop_Shortcut.bat    Desktop shortcut creator
+  RUN_WINDOWS.bat                Convenience launcher
+  generate_pdf_report.py         Report-generation script
+  RAMPilot.spec                  PyInstaller configuration
+  README.md
 ```
+
+The Flask app uses the conventional `templates/` and `static/` directories. Keep the launcher scripts beside `app.py`, because they use paths relative to the repository root.

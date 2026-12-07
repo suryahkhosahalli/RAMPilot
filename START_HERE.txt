@@ -1,0 +1,54 @@
+RAMPILOT - DESKTOP APPLICATION GUIDE (WINDOWS)
+==============================================
+
+HOW TO OPEN AS A DESKTOP APP (NOT IN CHROME OR BROWSER)
+-------------------------------------------------------
+
+Option 1 (Direct Executable - Fastest & Easiest):
+   - Double-click "dist\RAMPilot\RAMPilot.exe".
+   - Opens instantly in a native Windows desktop app window!
+
+Option 2 (One-Click Launcher):
+   - Double-click "Launch_RAMPilot_App.bat" or "Launch_Silent.vbs".
+   - "Launch_Silent.vbs" opens the desktop app directly without showing any black console window.
+
+Option 3 (Create Desktop Shortcut):
+   - Double-click "Create_Desktop_Shortcut.bat".
+   - A shiny desktop shortcut named "RAMPilot Memory Lab" will appear on your Windows Desktop.
+   - You can show your sir by directly clicking the desktop icon!
+
+Option 4 (From VS Code / Terminal):
+   - In terminal, run:
+       python run_desktop.py
+
+
+RECOMMENDED DEMONSTRATION ORDER (FOR YOUR SIR / VIVA)
+-----------------------------------------------------
+1. System Monitor:
+   - Point out real Windows OS-visible RAM counters (Installed RAM, Used, Available).
+   - Show the live Top Processes table sorted by resident set size (RSS).
+
+2. Allocation Lab:
+   - Click "Load example" to generate fragmented simulated 1,024 MB memory.
+   - Click "Predict fit first" for 320 MB request: it detects external fragmentation
+     (474 MB total free space, but largest continuous hole is only 300 MB).
+   - Click "Compact simulated memory": all free memory is shifted into a single 474 MB block.
+   - Click "Allocate memory" for P4 (320 MB): now it succeeds!
+
+3. Task Queue:
+   - Click "Add sample workload".
+   - Explain memory safety reserves: tasks are admitted only if available RAM > 512 MB
+     and concurrent demo jobs <= 192 MB.
+
+4. Experiments (Benchmark):
+   - Click "Run benchmark".
+   - Compare First Fit, Best Fit, Worst Fit, and Look-Ahead Fit against the same workload.
+   - Point out search steps, fragmentation indicators, and allocation success rates.
+
+
+KEY POINTS TO REMEMBER FOR VIVA
+-------------------------------
+- The System Monitor displays actual OS memory metrics using psutil.
+- The Allocation Lab is a controlled synthetic 1,024 MB model for memory algorithms.
+- The Task Queue executes bounded demonstration tasks inside this application's process.
+- The desktop application runs via Microsoft WebView2 / EdgeChromium embedded canvas.

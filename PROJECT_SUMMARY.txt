@@ -1,0 +1,19 @@
+PROJECT: RAMPilot — Adaptive RAM Allocation and Task Management
+
+Problem:
+Traditional OS allocation examples show algorithm rules but do not connect them to a working task queue or live system statistics.
+
+Objectives:
+1. Observe live OS-visible memory counters.
+2. Simulate contiguous allocation and external fragmentation.
+3. Add a bounded memory-aware queue for demonstration workloads.
+4. Propose Look-Ahead Fit and evaluate it beside First, Best and Worst Fit.
+
+Proposed contribution:
+A look-ahead placement heuristic that considers whether the leftover from a candidate hole can accommodate upcoming requests, plus a memory-aware queue with a safety reserve and adaptive job scoring.
+
+Evaluation:
+Run the same allocation trace against each policy and compare success/failure, estimated search steps, final largest free hole, fragmentation indicator and utilisation.
+
+Limitations:
+The contiguous memory map is synthetic. Real Windows memory counters do not expose a direct map of physical RAM holes. The queue's small jobs run inside the RAMPilot process and do not control arbitrary applications.
